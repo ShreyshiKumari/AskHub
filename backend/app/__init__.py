@@ -21,11 +21,13 @@ def create_app(config_class=Config):
     from app.routes.questions import questions_bp
     from app.routes.answers import answers_bp
     from app.routes.votes import votes_bp
+    from app.routes.ml import ml_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(questions_bp)
     app.register_blueprint(answers_bp)
     app.register_blueprint(votes_bp)
+    app.register_blueprint(ml_bp)
 
     @app.get("/api/health")
     def health_check():
