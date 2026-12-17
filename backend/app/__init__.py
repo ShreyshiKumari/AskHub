@@ -16,6 +16,11 @@ def create_app(config_class=Config):
         supports_credentials=True,
     )
 
+    from app import models  # noqa: F401
+    from app.routes.auth import auth_bp
+
+    app.register_blueprint(auth_bp)
+
     @app.get("/api/health")
     def health_check():
         return jsonify({"status": "ok", "service": "askhub-api"}), 200
